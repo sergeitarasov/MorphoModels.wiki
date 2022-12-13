@@ -79,7 +79,7 @@ href="#ref-tarasov2022new"
 role="doc-biblioref">2022</a>)</span>.</figcaption>
 </figure>
 
-## Complex Hierrachy from Fig. 1B
+## Example 1. Complex Hierrachy from Fig. 1B
 
 In this amalgamation, we assume that qualitative and *a/p* characters
 evolve at different rates (indicated by 2 and 1 respectively). We
@@ -141,7 +141,7 @@ cat(Qrb2)
 #cat(Qrb2, file='Qrb2.txt')
 ```
 
-## Tail Color Case (Fig. 1C)
+## Example 2. Tail Color Case (Fig. 1C)
 
 ``` r
 C <- initQ(c("r", "b"), 1)
@@ -156,7 +156,7 @@ cat(as_matrixRB(Qtc))
 #>  [1.00, 1.00, 0.00]]
 ```
 
-## Tail Armor Case (Fig. 1D)
+## Example 3. Tail Armor Case (Fig. 1D)
 
 ``` r
 C1 <- initQ(c("r", "b"), 1)
@@ -176,7 +176,7 @@ cat(as_matrixRB(Qta, symb='q'))
 #>  [q[2], q[2], q[1], 0.0]]
 ```
 
-## Tail Color + Tail Color Case (Fig. 1E)
+## Example 4. Tail Color + Tail Color Case (Fig. 1E)
 
 ``` r
 C1 <- initQ(c("r", "b"), 1)
