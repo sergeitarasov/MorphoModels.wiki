@@ -1,17 +1,18 @@
-This vignette shows how to construct rate matrices (*Q*s) for Embedded
-Dependency (ED) Models to use in phylogenetic inference with
-anatomically dependent (inapplicable) morphological characters ([Tarasov
-2022](#ref-tarasov2022new)). The vignette uses several character
-hierarchies as examples (Fig. 1).
+This vignette provides instructions on how to construct rate matrices
+(*Q*s) for Embedded Dependency (ED) Models suitable for phylogenetic
+inference using anatomically dependent (inapplicable) morphological
+characters ([Tarasov 2022](#ref-tarasov2022new)). You can copy-paste the
+constructed matrices into [RevBayes](https://revbayes.github.io) scripts
+or integrate them with other R packages.
 
 # Install rphenoscate package
 
-The package [rphenoscaTe](https://github.com/uyedaj/rphenoscate)
-provides fucntions for creating the ED models. It depends on the other
-package [rphenoscaPe](https://rphenoscape.phenoscape.org). Both are
-under active development and soon will be submitted to CRAN. Currently
-they have to be installed from github. Make sure that you use the latest
-R version (R\>=4.1).
+[rphenoscaTe](https://github.com/uyedaj/rphenoscate) provides functions
+for creating ED models. \[rphenoscapePe\] depends on
+[rphenoscape](https://rphenoscape.phenoscape.org). Both packages are
+under active development and will soon be submitted to CRAN. Currently,
+they are available via github. Make sure that you use the most recent
+version of R (\>=4.1).
 
 ``` r
 # Requires R>=4.1 !!!
@@ -25,25 +26,25 @@ library(rphenoscate)
 
 # Constructing Character Hierarchies: the DDA algorithm
 
-To construct a rate matrix for a given character hierarchy, first, you
-need to draw, for example on a paper, a dependency diagram (e.g., Fig.
-1B-E) that reflects hierarchical relationship between characters and
-then manually apply the DDA (Dependency Diagram Amalgamation) algorithm
-to construct the rate matrix.
+To construct a rate matrix for a given character hierarchy, it is
+necessary first to draw, for example on paper, a dependency diagram (for
+example, Figure 1B-E) reflecting the hierarchical relationship between
+characters, and then manually apply the DDA (Dependency Diagram
+Amalgamation) algorithm to create the amalgamated matrix.
 
-The dependency diagram consists of three building blocks (Fig. 1F): (i)
+A dependency diagram consists of three building blocks (Fig. 1F): (i)
 absent/present (*a/p*) character; (ii) qualitative character; and (iii)
-dependency arrow. The *a/p* character includes two subblocks: the
-*a/p-node* and *p-node* which are the character itself and its state *p*
-respectively. In the diagram, the *a/p* and qualitative characters are
-interlinked by means of a dependency arrow to reflect hierarchical
-relationships. Specifically, the dependency arrow links the *p-node* of
-a controlling character with a dependent character (that can be either
-from the *a/p* or qualitative category).
+dependency arrow. In the case of the *a/p* character, there are two
+subblocks: the *a/p-node* and the *p-node*, which are the character
+itself and its state *p*, respectively. In the diagram, the *a/p* and
+qualitative characters are interlinked by means of a dependency arrow to
+reflect hierarchical relationships. Specifically, the dependency arrow
+links the *p-node* of a controlling character with a dependent character
+(which can be either of the *a/p* or quantitative type).
 
 The DDA algorithm (Fig. 1B) works by taking the diagram and traversing
-it from tips to root in the topologically ordered manner. During the
-traverse you need to amalgamate characters at *a/p-* or *p-nodes* using
+it from tips to root in a topologically ordered manner. As you traverse,
+you need to amalgamate characters at *a/p-* or *p-nodes* according to
 the following rules:
 
 1.  At each *p-node* combine all child characters via SMM amalgamation
@@ -52,39 +53,39 @@ the following rules:
     -   *ED-ql* amalgamation if the children are qualitative characters.
     -   *ED-bd* amalgamation if the children are *a/p* characters.
     -   The mixture of *ED-ql* and *ED-bd* amalgamations if the children
-        are *a/p* and qualitative characters. This requires appropriate
-        construction of the embedded dependency vector
+        are both *a/p* and qualitative characters. This requires
+        appropriate construction of the embedded dependency vector
         (**ϕ**<sub>**d**</sub>) to match the dependencies between
         states.
-3.  The amalgamation a the root of the dependency diagram yields the
+3.  The amalgamation at the root of the dependency diagram yields the
     desired final rate matrix.
 
-The R code for manual amalgamations with DDA algorithm is given below
-for the four examples from Fig. 1.
+The following R code is provided for manual amalgamations with the DDA
+algorithm for the four examples shown in Figure 1.
 
 <figure>
 <img
 src="https://github.com/sergeitarasov/MorphoModels/blob/main/vignettes/Fig_1_vignette.png"
 style="width:90.0%"
-alt="Fig. 1. A) Complex hierarchy of three a/p and four qualitative characters. B) Dependency Diagram for (A); “#” indicates the sequence of steps in the DDA algorithm; SMM() idicates SMM amalgamation; ED-bd() and ED-ql() indicate a/p and qualitative types of ED amalgamations respectively. C-D) Dependency Diagrams for the tail cases from Tarasov (2022)." />
+alt="Fig. 1. A) Complex hierarchy of three a/p and four qualitative characters. B) Dependency Diagram for (A); “#” indicates the sequence of steps in the DDA algorithm; SMM() idicates SMM amalgamation; ED-bd() and ED-ql() indicate a/p and qualitative types of the ED amalgamations respectively. C-D) Dependency Diagrams for the tail characters from Tarasov (2022)." />
 <figcaption aria-hidden="true">Fig. 1. <strong>A)</strong> Complex
 hierarchy of three <em>a/p</em> and four qualitative characters.
 <strong>B)</strong> Dependency Diagram for (A); “#” indicates the
 sequence of steps in the DDA algorithm; <em>SMM()</em> idicates SMM
 amalgamation; <em>ED-bd()</em> and <em>ED-ql()</em> indicate
-<em>a/p</em> and qualitative types of ED amalgamations respectively.
-<strong>C-D)</strong> Dependency Diagrams for the tail cases from <span
-class="citation" data-cites="tarasov2022new">Tarasov (<a
+<em>a/p</em> and qualitative types of the ED amalgamations respectively.
+<strong>C-D)</strong> Dependency Diagrams for the tail characters from
+<span class="citation" data-cites="tarasov2022new">Tarasov (<a
 href="#ref-tarasov2022new"
 role="doc-biblioref">2022</a>)</span>.</figcaption>
 </figure>
 
 ## Example 1. Complex Hierrachy from Fig. 1B
 
-In this amalgamation, we assume that qualitative and *a/p* characters
-evolve at different rates (indicated by 2 and 1 respectively). We
-amalgamate three *a/p* and four qualitative characters, and print the
-*Q* matrix to be used in [RevBayes](https://revbayes.github.io).
+This amalgamation assumes that qualitative and a/p characters evolve at
+different rates (indicated by symbols 2 and 1, respectively). We
+amalgamate three a/p and four qualitative characters, and print the *Q*
+matrix to be used in [RevBayes](https://revbayes.github.io).
 
 ``` r
 library(rphenoscate)
