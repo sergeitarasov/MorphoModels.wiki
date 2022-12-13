@@ -1,6 +1,6 @@
 This vignette provides instructions on how to construct rate matrices
 (*Q*s) for Embedded Dependency (ED) Models suitable for phylogenetic
-inference using anatomically dependent (inapplicable) morphological
+inference with anatomically dependent (inapplicable) morphological
 characters ([Tarasov 2022](#ref-tarasov2022new)). You can copy-paste the
 constructed matrices into [RevBayes](https://revbayes.github.io) scripts
 or integrate them with other R packages.
@@ -8,7 +8,8 @@ or integrate them with other R packages.
 # Install rphenoscate package
 
 [rphenoscaTe](https://github.com/uyedaj/rphenoscate) provides functions
-for creating ED models. \[rphenoscapePe\] depends on
+for creating ED models.
+[rphenoscapePe](https://github.com/uyedaj/rphenoscate) depends on
 [rphenoscape](https://rphenoscape.phenoscape.org). Both packages are
 under active development and will soon be submitted to CRAN. Currently,
 they are available via github. Make sure that you use the most recent
@@ -60,7 +61,7 @@ the following rules:
 3.  The amalgamation at the root of the dependency diagram yields the
     desired final rate matrix.
 
-The following R code is provided for manual amalgamations with the DDA
+The R code below is provided for manual amalgamations with the DDA
 algorithm for the four examples shown in Figure 1.
 
 <figure>
