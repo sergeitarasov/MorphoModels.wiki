@@ -9,8 +9,8 @@ or integrate them with other R packages.
 
 [rphenoscaTe](https://github.com/uyedaj/rphenoscate) provides functions
 for creating ED models.
-[rphenoscapePe](https://github.com/uyedaj/rphenoscate) depends on
-[rphenoscape](https://rphenoscape.phenoscape.org). Both packages are
+[rphenoscapeTe](https://github.com/uyedaj/rphenoscate) depends on
+[rphenoscaPe](https://rphenoscape.phenoscape.org). Both packages are
 under active development and will soon be submitted to CRAN. Currently,
 they are available via github. Make sure that you use the most recent
 version of R (\>=4.1).
