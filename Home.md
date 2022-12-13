@@ -63,7 +63,9 @@ The R code for manual amalgamations with DDA algorithm is given below
 for the four examples from Fig. 1.
 
 <figure>
-<img src="Fig_1_vignette.png" style="width:90.0%"
+<img
+src="https://github.com/sergeitarasov/MorphoModels/blob/main/vignettes/Fig_1_vignette.png"
+style="width:90.0%"
 alt="Fig. 1. A) Complex hierarchy of three a/p and four qualitative characters. B) Dependency Diagram for (A); “#” indicates the sequence of steps in the DDA algorithm; SMM() idicates SMM amalgamation; ED-bd() and ED-ql() indicate a/p and qualitative types of ED amalgamations respectively. C-D) Dependency Diagrams for the tail cases from Tarasov (2022)." />
 <figcaption aria-hidden="true">Fig. 1. <strong>A)</strong> Complex
 hierarchy of three <em>a/p</em> and four qualitative characters.
@@ -131,7 +133,7 @@ dim(step6)
 Qrb1 <- as_matrixRB(step6)
 Qrb2 <- as_matrixRB(step6, symb = 'q')
 
-# copy/paste this matrices
+# copy/paste this matrices into RevBayes script
 cat(Qrb1)
 cat(Qrb2)
 
